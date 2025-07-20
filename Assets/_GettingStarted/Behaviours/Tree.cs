@@ -10,11 +10,11 @@ using UnityEngine;
 using Random = System.Random;
 
 public class Tree : ItemBase, IHarvestable {
-    public int MinPearCount = 2;
-    public int MaxPearCount = 4;
+    public int MinPearCount = 5;
+    public int MaxPearCount = 6;
     [SerializeField] private List<GameObject> Models = new();
     public float TreeRespawnRadius = 10f;
-    public float PearDropRadius = 1f;
+    public float PearDropRadius = 3f;
     public float GrowthProgress
     {
         get => growthProgress;

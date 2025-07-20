@@ -31,14 +31,14 @@ namespace _GettingStarted.Actions {
         }
 
         public override void Complete(IMonoAgent agent, Data data) {
-            var axePrefab = Services.Services.Get<Prefabs>().GetItem<TItem>();
+            var prefab = Services.Services.Get<Prefabs>().GetItem<TItem>();
             RemoveReagents(data);
             Vector3 randomOffset = Random.insideUnitSphere * 2;
             randomOffset.y = 0;
 
-            var axe = GameObject.Instantiate(axePrefab);
-            axe.transform.position = agent.transform.position + randomOffset;
-            axe.Drop(false);
+            var item = GameObject.Instantiate(prefab);
+            item.transform.position = agent.transform.position + randomOffset;
+            item.Drop(false);
         }
 
         private void RemoveReagents(Data data) {

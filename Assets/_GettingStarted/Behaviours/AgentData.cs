@@ -27,7 +27,7 @@ namespace CrashKonijn.Docs.GettingStarted.Behaviours {
         
 
         private void Start() {
-            HungerRate = UnityEngine.Random.Range(3f, 7f);
+            //HungerRate = UnityEngine.Random.Range(3f, 7f);
         }
 
         private void Update() {

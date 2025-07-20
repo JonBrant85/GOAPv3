@@ -249,12 +249,12 @@ MonoBehaviour:
   <IsHeld>k__BackingField: 0
   <IsInBox>k__BackingField: 0
   <IsClaimedBy>k__BackingField: {fileID: 0}
-  MinPearCount: 1
-  MaxPearCount: 2
+  MinPearCount: 5
+  MaxPearCount: 6
   Models:
   - {fileID: 1082521863955125149}
   TreeRespawnRadius: 10
-  PearDropRadius: 1
+  PearDropRadius: 3
   LogPrefab: {fileID: 9117855472862373488, guid: 9fee3c6e25962ca47a211408d9666087,
     type: 3}
   TreePrefab: {fileID: 945082194387255214}
