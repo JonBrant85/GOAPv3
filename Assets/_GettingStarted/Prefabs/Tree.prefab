@@ -251,6 +251,8 @@ MonoBehaviour:
   <IsHeld>k__BackingField: 0
   <IsInBox>k__BackingField: 0
   <IsClaimedBy>k__BackingField: {fileID: 0}
+  MinPearCount: 1
+  MaxPearCount: 2
   Models:
   - {fileID: 6920119947000685569}
   - {fileID: 8256970326224584753}
@@ -348,7 +350,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1409233617447374, guid: c85a8499ebcea9a4cbae9eb1e773494e, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4625964420394986, guid: c85a8499ebcea9a4cbae9eb1e773494e, type: 3}
       propertyPath: m_RootOrder
@@ -421,7 +423,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1757691636481884, guid: f4398ef918c59a64b91e626bf390805c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4871425124143026, guid: f4398ef918c59a64b91e626bf390805c, type: 3}
       propertyPath: m_RootOrder

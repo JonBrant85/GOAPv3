@@ -10,6 +10,8 @@ using UnityEngine;
 using Random = System.Random;
 
 public class Tree : ItemBase, IHarvestable {
+    public int MinPearCount = 2;
+    public int MaxPearCount = 4;
     [SerializeField] private List<GameObject> Models = new();
     public float TreeRespawnRadius = 10f;
     public float PearDropRadius = 1f;
@@ -43,12 +45,10 @@ public class Tree : ItemBase, IHarvestable {
         newTree.GrowthProgress = 0.1f;
         newTree.transform.position = randomPosition;
 
-        // Spawn pear
-        randomPosition = UnityEngine.Random.insideUnitSphere * PearDropRadius + transform.position;
-        randomPosition.y = 0;
-
-        var newPear = Instantiate(PearPrefab);
-        newPear.transform.position = randomPosition;
+        // Spawn pears
+        for (int i = 0; i < UnityEngine.Random.Range(MinPearCount,MaxPearCount+1); i++) {
+            SpawnPear();
+        }
         
         Destroy(gameObject);
     }
@@ -76,5 +76,13 @@ public class Tree : ItemBase, IHarvestable {
         }
 
         Models[randomIndex].SetActive(true);
+    }
+
+    private void SpawnPear() {
+        var randomPosition = UnityEngine.Random.insideUnitSphere * PearDropRadius + transform.position;
+        randomPosition.y = 0;
+
+        var newPear = Instantiate(PearPrefab);
+        newPear.transform.position = randomPosition;
     }
 }
