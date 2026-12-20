@@ -34,7 +34,7 @@ namespace CrashKonijn.Goap.Resolver
             return this;
         }
 #else
-        public ResolveHandle Start(NativeMultiHashMap<int, int> nodeConditions, NativeMultiHashMap<int, int> conditionConnections, RunData runData)
+        public ResolveHandle Start(NativeParallelMultiHashMap<int, int> nodeConditions, NativeParallelMultiHashMap<int, int> conditionConnections, RunData runData)
         {
             this.job = new GraphResolverJob
             {

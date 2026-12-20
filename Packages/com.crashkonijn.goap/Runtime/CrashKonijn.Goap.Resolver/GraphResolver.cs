@@ -18,10 +18,10 @@ namespace CrashKonijn.Goap.Resolver
         private NativeParallelMultiHashMap<int, int> conditionConnections;
 #else
         // Dictionary<ActionIndex, ConditionIndex[]>
-        private NativeMultiHashMap<int, int> nodeConditions;
+        private NativeParallelMultiHashMap<int, int> nodeConditions;
 
         // Dictionary<ConditionIndex, NodeIndex[]>
-        private NativeMultiHashMap<int, int> conditionConnections;
+        private NativeParallelMultiHashMap<int, int> conditionConnections;
 #endif
 
         private Graph graph;
@@ -46,7 +46,7 @@ namespace CrashKonijn.Goap.Resolver
 #if UNITY_COLLECTIONS_2_1
             var map = new NativeParallelMultiHashMap<int, int>(this.indexList.Count, Allocator.Persistent);
 #else
-            var map = new NativeMultiHashMap<int, int>(this.indexList.Count, Allocator.Persistent);
+            var map = new NativeParallelMultiHashMap<int, int>(this.indexList.Count, Allocator.Persistent);
 #endif
 
             for (var i = 0; i < this.indexList.Count; i++)
@@ -68,7 +68,7 @@ namespace CrashKonijn.Goap.Resolver
 #if UNITY_COLLECTIONS_2_1
             var map = new NativeParallelMultiHashMap<int, int>(this.conditionIndexList.Count, Allocator.Persistent);
 #else
-            var map = new NativeMultiHashMap<int, int>(this.conditionIndexList.Count, Allocator.Persistent);
+            var map = new NativeParallelMultiHashMap<int, int>(this.conditionIndexList.Count, Allocator.Persistent);
 #endif
 
             for (var i = 0; i < this.conditionIndexList.Count; i++)

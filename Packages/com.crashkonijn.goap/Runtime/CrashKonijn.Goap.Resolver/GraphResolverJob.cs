@@ -68,11 +68,11 @@ namespace CrashKonijn.Goap.Resolver
 #else
         // Dictionary<ActionIndex, ConditionIndex[]>
         [ReadOnly]
-        public NativeMultiHashMap<int, int> NodeConditions;
+        public NativeParallelMultiHashMap<int, int> NodeConditions;
 
         // Dictionary<ConditionIndex, NodeIndex[]>
         [ReadOnly]
-        public NativeMultiHashMap<int, int> ConditionConnections;
+        public NativeParallelMultiHashMap<int, int> ConditionConnections;
 #endif
 
         // Resolve specific
@@ -91,8 +91,8 @@ namespace CrashKonijn.Goap.Resolver
             var nodeCount = this.NodeConditions.Count();
             var runData = this.RunData;
 
-            var openSet = new NativeHashMap<int, NodeData>(nodeCount, Allocator.Temp);
-            var closedSet = new NativeHashMap<int, NodeData>(nodeCount, Allocator.Temp);
+            var openSet = new NativeParallelHashMap<int, NodeData>(nodeCount, Allocator.Temp);
+            var closedSet = new NativeParallelHashMap<int, NodeData>(nodeCount, Allocator.Temp);
 
             // Add each start node's (goal) connections to the open set
             foreach (var i in runData.StartIndex)
@@ -145,8 +145,8 @@ namespace CrashKonijn.Goap.Resolver
         }
 
         private void AddConnections(
-            RunData runData, ref NativeHashMap<int, NodeData> openSet,
-            ref NativeHashMap<int, NodeData> closedSet, NodeData currentNode
+            RunData runData, ref NativeParallelHashMap<int, NodeData> openSet,
+            ref NativeParallelHashMap<int, NodeData> closedSet, NodeData currentNode
         )
         {
             foreach (var conditionIndex in this.NodeConditions.GetValuesForKey(currentNode.Index))
@@ -243,7 +243,7 @@ namespace CrashKonijn.Goap.Resolver
             return pos;
         }
 
-        private void RetracePath(NodeData startNode, NativeHashMap<int, NodeData> closedSet, NativeList<NodeData> path)
+        private void RetracePath(NodeData startNode, NativeParallelHashMap<int, NodeData> closedSet, NativeList<NodeData> path)
         {
             var currentNode = startNode;
             while (currentNode.ParentIndex != -1)
